@@ -1,0 +1,12 @@
+<setupxml>
+	<setup key="zaphistorybrowser" title="Zap-History Configurator">
+		<item level="0" text="Enable zap history" description="Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control.">config.plugins.ZapHistoryConfigurator.enable_zap_history</item>
+		<item level="0" text="Maximum zap history entries" description="The oldest entry is removed when the history has more entries.">config.plugins.ZapHistoryConfigurator.maxEntries_zap_history</item>
+		<item level="0" text="Keep the history after a restart" description="The history is still there after a restart.">config.plugins.ZapHistoryConfigurator.keep_history</item>
+		<item level="0" text="Duplicate services" description="Select if a service you zapped to more than once is listed every time, once per bouquet or only once.">config.plugins.ZapHistoryConfigurator.duplicates</item>
+		<item level="0" text="Keys &lt; and &gt; open this plugin" description="Open this plugin instead of the zap history of the image. If the keys zap without a list in the settings of the image, they still do that." conditional="self.hasHistoryKeys">config.plugins.ZapHistoryConfigurator.history_keys</item>
+		<item level="0" text="Show picons" description="Show the picon of the service in the list.">config.plugins.ZapHistoryConfigurator.picons</item>
+		<item level="0" text="Text of the program" description="Show only the title of the current program, or the description too.">config.plugins.ZapHistoryConfigurator.event_text</item>
+		<item level="0" text="Progress of the program" description="Show how far the current program is: as a bar, as the remaining time or with the start and end.">config.plugins.ZapHistoryConfigurator.progress</item>
+	</setup>
+</setupxml>

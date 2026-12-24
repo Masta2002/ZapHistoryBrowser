@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ZapHistoryBrowser\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 10:12+0200\n"
+"POT-Creation-Date: 2026-12-24 16:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,50 +17,223 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../plugin.py:236
+#: ../ui.py:112
+#, python-format
+msgid "+%d min"
+msgstr ""
+
+#: ../about.py:17 ../ui.py:167
+msgid "About Zap-History Browser"
+msgstr ""
+
+#: ../about.py:50
+msgid "Author"
+msgstr ""
+
+#: ../ui.py:155
 msgid "Clear"
 msgstr ""
 
-#: ../plugin.py:239
+#: ../about.py:20 ../about.py:23 ../about.py:24 ../about.py:25 ../ui.py:161
+msgid "Close"
+msgstr ""
+
+#: ../setup.xml
+msgid "Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control."
+msgstr ""
+
+#: ../ui.py:158
 msgid "Config"
 msgstr ""
 
-#: ../plugin.py:237
+#: ../about.py:51
+msgid "Contributors"
+msgstr ""
+
+#: ../ui.py:156
 msgid "Delete"
 msgstr ""
 
-#: ../plugin.py:143
-msgid "Enable zap history:"
+#: ../ui.py:162
+msgid "Delete all entries"
 msgstr ""
 
-#: ../plugin.py:145
-msgid "Enigma1-like history:"
+#: ../ui.py:163
+msgid "Delete the selected entry"
 msgstr ""
 
-#: ../plugin.py:144
-msgid "Maximum zap history entries:"
+#: ../setup.xml
+msgid "Duplicate services"
 msgstr ""
 
-#: ../plugin.py:238
+#: ../setup.xml
+msgid "Enable zap history"
+msgstr ""
+
+#: ../setup.xml
+msgid "Keep the history after a restart"
+msgstr ""
+
+#: ../setup.xml
+msgid "Keys < and > open this plugin"
+msgstr ""
+
+#: ../about.py:48
+msgid "License"
+msgstr ""
+
+#: ../setup.xml
+msgid "Maximum zap history entries"
+msgstr ""
+
+#: ../about.py:27 ../about.py:29
+msgid "Move down a screen"
+msgstr ""
+
+#: ../about.py:26 ../about.py:28
+msgid "Move up a screen"
+msgstr ""
+
+#: ../ui.py:201
+msgid "N/A"
+msgstr ""
+
+#: ../ui.py:165
+msgid "Open the settings"
+msgstr ""
+
+#: ../setup.xml
+msgid "Open this plugin instead of the zap history of the image. If the keys zap without a list in the settings of the image, they still do that."
+msgstr ""
+
+#: ../plugin.py:43
+msgid "Progress bar"
+msgstr ""
+
+#: ../setup.xml
+msgid "Progress of the program"
+msgstr ""
+
+#: ../plugin.py:44
+msgid "Remaining time"
+msgstr ""
+
+#: ../setup.xml
+msgid "Select if a service you zapped to more than once is listed every time, once per bouquet or only once."
+msgstr ""
+
+#: ../ui.py:169
+msgid "Select the next service"
+msgstr ""
+
+#: ../ui.py:168
+msgid "Select the previous service"
+msgstr ""
+
+#: ../ui.py:166
+msgid "Show details of the current program"
+msgstr ""
+
+#: ../setup.xml
+msgid "Show how far the current program is: as a bar, as the remaining time or with the start and end."
+msgstr ""
+
+#: ../setup.xml
+msgid "Show only the title of the current program, or the description too."
+msgstr ""
+
+#: ../setup.xml
+msgid "Show picons"
+msgstr ""
+
+#: ../setup.xml
+msgid "Show the picon of the service in the list."
+msgstr ""
+
+#: ../about.py:45 ../plugin.py:160
+msgid "Shows the services you zapped to"
+msgstr ""
+
+#: ../about.py:54
+msgid "Source code"
+msgstr ""
+
+#: ../plugin.py:45
+msgid "Start and end"
+msgstr ""
+
+#: ../plugin.py:46
+msgid "Start, end and remaining time"
+msgstr ""
+
+#: ../setup.xml
+msgid "Text of the program"
+msgstr ""
+
+#: ../setup.xml
+msgid "The history is still there after a restart."
+msgstr ""
+
+#: ../setup.xml
+msgid "The oldest entry is removed when the history has more entries."
+msgstr ""
+
+#: ../ui.py:273
+msgid "There is no information about the current program."
+msgstr ""
+
+#: ../plugin.py:38
+msgid "Title"
+msgstr ""
+
+#: ../plugin.py:39
+msgid "Title and description"
+msgstr ""
+
+#: ../about.py:47
+msgid "Version"
+msgstr ""
+
+#: ../ui.py:157
 msgid "Zap"
 msgstr ""
 
-#: ../plugin.py:224 ../plugin.py:331
+#: ../ui.py:164
+msgid "Zap to the selected service"
+msgstr ""
+
+#: ../ui.py:160
+msgid "Zap to the selected service and close"
+msgstr ""
+
+#: ../plugin.py:159 ../plugin.py:160 ../ui.py:150
 msgid "Zap-History Browser"
 msgstr ""
 
-#: ../plugin.py:136
+#: ../setup.xml
 msgid "Zap-History Configurator"
 msgstr ""
 
-#: ../plugin.py:60
+#: ../plugin.py:24 ../plugin.py:42
 msgid "disabled"
 msgstr ""
 
-#: ../plugin.py:62
+#: ../plugin.py:26
 msgid "disabled at parental lock"
 msgstr ""
 
-#: ../plugin.py:61
+#: ../plugin.py:25
 msgid "enabled"
+msgstr ""
+
+#: ../plugin.py:32
+msgid "once per bouquet"
+msgstr ""
+
+#: ../plugin.py:33
+msgid "only once"
+msgstr ""
+
+#: ../plugin.py:31
+msgid "show all"
 msgstr ""
