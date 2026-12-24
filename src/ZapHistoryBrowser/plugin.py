@@ -26,15 +26,40 @@ config.plugins.ZapHistoryConfigurator.enable_zap_history = ConfigSelection(defau
 	("parental_lock", _("disabled at parental lock"))
 ])
 config.plugins.ZapHistoryConfigurator.maxEntries_zap_history = ConfigInteger(default=20, limits=(1, 60))
-config.plugins.ZapHistoryConfigurator.e1_like_history = ConfigYesNo(default=False)
+config.plugins.ZapHistoryConfigurator.keep_history = ConfigYesNo(default=False)
+config.plugins.ZapHistoryConfigurator.duplicates = ConfigSelection(default="service", choices=[
+	("all", _("show all")),
+	("bouquet", _("once per bouquet")),
+	("service", _("only once"))
+])
+config.plugins.ZapHistoryConfigurator.history_keys = ConfigYesNo(default=False)
 config.plugins.ZapHistoryConfigurator.picons = ConfigYesNo(default=False)
+config.plugins.ZapHistoryConfigurator.event_text = ConfigSelection(default="title", choices=[
+	("title", _("Title")),
+	("description", _("Title and description"))
+])
 config.plugins.ZapHistoryConfigurator.progress = ConfigSelection(default="off", choices=[
 	("off", _("disabled")),
 	("bar", _("Progress bar")),
-	("remaining", _("Remaining time"))
+	("remaining", _("Remaining time")),
+	("time", _("Start and end")),
+	("time_remaining", _("Start, end and remaining time"))
 ])
+config.plugins.ZapHistoryConfigurator.e1_like_history = ConfigYesNo(default=False)  # Up to version 1.1, see convertSettings().
 config.plugins.ZapHistoryConfigurator.history_tv = ConfigHistory(choices=[])
 config.plugins.ZapHistoryConfigurator.history_radio = ConfigHistory(choices=[])
+
+
+def convertSettings():  # "Enigma1-like history" was one setting for two things.
+	settings = config.plugins.ZapHistoryConfigurator
+	if settings.e1_like_history.value:
+		settings.keep_history.value = True
+		settings.duplicates.value = "bouquet"
+		settings.e1_like_history.value = False
+		settings.save()
+
+
+convertSettings()
 
 
 def historyToStrings(history):
@@ -46,9 +71,21 @@ def getHistories(servicelist):
 	return getattr(servicelist, "history_tv", servicelist.history), getattr(servicelist, "history_radio", [])
 
 
-def saveHistory(servicelist):  # Only the Enigma1-like history is kept after a restart.
+def isSameEntry(first, second):
+	if config.plugins.ZapHistoryConfigurator.duplicates.value == "service":
+		return first[-1] == second[-1]
+	return first == second  # With the path of the bouquet.
+
+
+def appendEntry(history, entry):
+	if config.plugins.ZapHistoryConfigurator.duplicates.value != "all":
+		history[:] = [item for item in history if not isSameEntry(item, entry)]
+	history.append(entry)
+
+
+def saveHistory(servicelist):
 	settings = config.plugins.ZapHistoryConfigurator
-	if settings.e1_like_history.value:
+	if settings.keep_history.value:
 		historyTV, historyRadio = getHistories(servicelist)
 		settings.history_tv.value = historyToStrings(historyTV)
 		settings.history_radio.value = historyToStrings(historyRadio)
@@ -69,9 +106,7 @@ def addToHistory(instance, ref):
 		if getattr(instance, "zapHistoryLastUsed", None) is instance.history:
 			del instance.history[instance.history_pos + 1:]
 		instance.zapHistoryLastUsed = instance.history
-		if settings.e1_like_history.value and tmp in instance.history:
-			instance.history.remove(tmp)
-		instance.history.append(tmp)
+		appendEntry(instance.history, tmp)
 		del instance.history[:-settings.maxEntries_zap_history.value]  # More than one entry when the maximum was lowered.
 		instance.history_pos = len(instance.history) - 1
 		saveHistory(instance)
@@ -86,13 +121,28 @@ baseInit = ChannelSelection.__init__
 def newInit(self, session):
 	baseInit(self, session)
 	settings = config.plugins.ZapHistoryConfigurator
-	if settings.e1_like_history.value:
+	if settings.keep_history.value:
 		for history, saved in zip(getHistories(self), (settings.history_tv.value, settings.history_radio.value)):
 			history.extend([eServiceReference(ref) for ref in item] for item in saved)
 		self.history_pos = max(0, len(self.history) - 1)  # The newest entry.
 
 
 ChannelSelection.__init__ = newInit
+
+
+baseHistoryZap = getattr(ChannelSelection, "historyZap", None)  # teamblue has no list on the keys < and >.
+
+
+def historyZap(self, direction):
+	if not config.plugins.ZapHistoryConfigurator.history_keys.value:
+		baseHistoryZap(self, direction)
+	elif self.history:
+		from .ui import ZapHistoryBrowser
+		self.session.open(ZapHistoryBrowser, self, direction)
+
+
+if baseHistoryZap:
+	ChannelSelection.historyZap = historyZap
 
 
 def main(session, servicelist=None, **kwargs):
