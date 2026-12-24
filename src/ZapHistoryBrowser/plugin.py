@@ -253,10 +253,7 @@ class ZapHistoryBrowser(Screen, ProtectedScreen):
     def buildList(self):
         entries = []
         for item in self.servicelist.history:
-            if len(item) == 2:  # Single-Bouquet
-                ref = item[1]
-            else:  # Multi-Bouquet
-                ref = item[2]
+            ref = item[-1]  # The service is always the last entry, the path before it can have any depth.
             info = self.serviceHandler.info(ref)
             if info:
                 name = info.getName(ref).replace('\xc2\x86', '').replace('\xc2\x87', '')
@@ -288,23 +285,20 @@ class ZapHistoryBrowser(Screen, ProtectedScreen):
             self.servicelist.history_pos = 0
 
     def delete(self):
-        if self.allowChanges:
-            history_length = len(self.servicelist.history)
-            if history_length > 0:
-                idx = (history_length - self["list"].getSelectionIndex()) - 1
-                del self.servicelist.history[idx]
-                self.buildList()
-                current_ref = self.session.nav.getCurrentlyPlayingServiceReference()
-                idx = 0
-                for item in self.servicelist.history:
-                    if len(item) == 2:  # Single-Bouquet
-                        ref = item[1]
-                    else:  # Multi-Bouquet
-                        ref = item[2]
-                    if ref == current_ref:
-                        self.servicelist.history_pos = idx
-                        break
-                    idx += 1
+        history = self.servicelist.history
+        if self.allowChanges and history:
+            index = len(history) - 1 - self["list"].getSelectionIndex()
+            del history[index]
+            self.buildList()
+            # The position must stay inside the list, enigma2 reads history[history_pos] without a check (key 0).
+            position = self.servicelist.history_pos
+            if index < position:
+                position -= 1
+            position = max(0, min(position, len(history) - 1))
+            current = self.session.nav.getCurrentlyPlayingServiceOrGroup()
+            if current and history and history[position][-1] != current:
+                position = next((pos for pos, item in enumerate(history) if item[-1] == current), position)
+            self.servicelist.history_pos = position
 
     def zapAndClose(self):
         self.zap()
