@@ -1,46 +1,25 @@
-from enigma import eListboxPythonMultiContent, eServiceCenter, getDesktop, gFont
+from time import time
 
-from Components.ActionMap import ActionMap
+from enigma import BT_KEEP_ASPECT_RATIO, BT_SCALE, RT_HALIGN_RIGHT, RT_VALIGN_CENTER, eListboxPythonMultiContent, eServiceCenter, gFont
+
+from Components.ActionMap import HelpableActionMap
 from Components.config import config
 from Components.Label import Label
 from Components.MenuList import MenuList
-from Components.MultiContent import MultiContentEntryText
+from Components.MultiContent import MultiContentEntryPixmapAlphaBlend, MultiContentEntryProgress, MultiContentEntryText
+from Components.Renderer.Picon import getPiconName
+from Screens.EventView import EventViewSimple
+from Screens.HelpMenu import HelpableScreen
+from Screens.MessageBox import MessageBox
 from Screens.ParentalControlSetup import ProtectedScreen
-from Screens.Screen import Screen
 from Screens.Setup import Setup
+from ServiceReference import ServiceReference
 from skin import parameters
+from Tools.LoadPixmap import LoadPixmap
 
 from . import _
+from .layout import FHD_WIDTH, HD_WIDTH, ScaledScreen, area, desktopWidth, scale
 from .plugin import saveHistory
-
-HD_WIDTH = 1280
-FHD_WIDTH = 1920
-
-
-def desktopWidth():
-	return max(HD_WIDTH, getDesktop(0).size().width())  # Not stored: the skin can be changed without a restart.
-
-
-def scale(*values, base=HD_WIDTH):
-	# Sizes are drawn for a desktop of the width "base": the same screen fits HD, FHD, WQHD and UHD.
-	return tuple(value * desktopWidth() // base for value in values)
-
-
-def buildSkin():
-	def area(*values):
-		x, y, width, height = scale(*values)
-		return f'position="{x},{y}" size="{width},{height}"'
-
-	width, height, font = scale(560, 440, 20)
-	keys = "\n\t\t".join(
-		f'<widget name="key_{key}" {area(x, 0, 138, 36)} font="Regular;{font}" valign="center" halign="center" backgroundColor="{color}" foregroundColor="#00ffffff" />'
-		for key, x, color in (("red", 1, "#009f1313"), ("green", 141, "#001f771f"), ("yellow", 281, "#00a08500"), ("blue", 421, "#0018188b"))
-	)
-	return f"""
-	<screen name="ZapHistoryBrowser" position="center,center" size="{width},{height}">
-		{keys}
-		<widget name="list" {area(0, 40, 560, 400)} scrollbarMode="showOnDemand" />
-	</screen>"""
 
 
 class ZapHistorySetup(Setup):
@@ -77,22 +56,53 @@ class ZapHistoryBrowserList(MenuList):
 		self.l.setFont(0, gFont(*parameters.get("ZapHistoryBrowserListFont1", ("Regular", serviceSize))))
 		self.l.setFont(1, gFont(*parameters.get("ZapHistoryBrowserListFont2", ("Regular", eventSize))))
 		self.l.setItemHeight(itemHeight)
+		self.itemHeight = itemHeight
+		self.picons = {}  # SVG picons are loaded in the size of the row.
 
-	def buildEntry(self, serviceName, eventName):
+	def buildEntry(self, ref, serviceName, event):
+		settings = config.plugins.ZapHistoryConfigurator
 		x1, y1, w1, h1 = self.serviceArea
 		x2, y2, w2, h2 = self.eventArea
-		return [
-			serviceName,
-			MultiContentEntryText(pos=(x1, y1), size=(w1, h1), font=0, text=serviceName),
-			MultiContentEntryText(pos=(x2, y2), size=(w2, h2), font=1, text=eventName)
-		]
+		entry = [serviceName]
+		margin, column, barHeight, scrollbar = scale(4, 80, 8, 20)
+		if settings.picons.value:  # The picon is on the left, the texts move to the right.
+			height = self.itemHeight - 2 * margin
+			width = height * 5 // 3
+			picon = self.loadPicon(ref.toString(), width, height)
+			if picon:
+				entry.append(MultiContentEntryPixmapAlphaBlend(pos=(margin, margin), size=(width, height), png=picon, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO))
+			left = width + 2 * margin
+			x1, w1, x2, w2 = x1 + left, w1 - left, x2 + left, w2 - left
+		if settings.progress.value != "off":  # A column on the right, the texts end in front of it.
+			edge = max(x1 + w1, x2 + w2)
+			if self.instance:
+				edge = min(edge, self.instance.size().width() - scrollbar)
+			x = edge - column
+			w1, w2 = min(w1, x - margin - x1), min(w2, x - margin - x2)
+			duration = event.getDuration() if event else 0
+			if duration > 0:
+				passed = max(0, min(int(time()) - event.getBeginTime(), duration))
+				if settings.progress.value == "bar":
+					entry.append(MultiContentEntryProgress(pos=(x, (self.itemHeight - barHeight) // 2), size=(column, barHeight), percent=passed * 100 // duration, borderWidth=1))
+				else:
+					minutes = (duration - passed + 59) // 60  # Rounded up: the last minute is shown as 1.
+					entry.append(MultiContentEntryText(pos=(x, 0), size=(column, self.itemHeight), font=1, flags=RT_HALIGN_RIGHT | RT_VALIGN_CENTER, text=_("+%d min") % minutes))
+		entry.append(MultiContentEntryText(pos=(x1, y1), size=(w1, h1), font=0, text=serviceName))
+		entry.append(MultiContentEntryText(pos=(x2, y2), size=(w2, h2), font=1, text=event and event.getEventName() or ""))
+		return entry
+
+	def loadPicon(self, service, width, height):
+		if service not in self.picons:  # Kept as long as the screen is open, the list is built again after every change.
+			path = getPiconName(service)
+			self.picons[service] = LoadPixmap(path, cached=False, width=width, height=height) if path else None
+		return self.picons[service]
 
 
-class ZapHistoryBrowser(Screen, ProtectedScreen):
+class ZapHistoryBrowser(ScaledScreen, HelpableScreen, ProtectedScreen):
 	def __init__(self, session, servicelist):
-		Screen.__init__(self, session)
+		ScaledScreen.__init__(self, session)
+		HelpableScreen.__init__(self)
 		ProtectedScreen.__init__(self)
-		self.skin = buildSkin()  # Only used when the skin of the image has no screen for the plugin.
 		self.setTitle(_("Zap-History Browser"))
 		self.servicelist = servicelist
 		self.serviceHandler = eServiceCenter.getInstance()
@@ -102,21 +112,33 @@ class ZapHistoryBrowser(Screen, ProtectedScreen):
 		self["key_green"] = Label(_("Delete"))
 		self["key_yellow"] = Label(_("Zap"))
 		self["key_blue"] = Label(_("Config"))
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {
-			"ok": self.zapAndClose,
-			"cancel": self.close,
-			"red": self.clear,
-			"green": self.delete,
-			"yellow": self.zap,
-			"blue": self.openSetup
+		self["actions"] = HelpableActionMap(self, ["OkCancelActions", "ColorActions", "EPGSelectActions", "MenuActions"], {
+			"ok": (self.zapAndClose, _("Zap to the selected service and close")),
+			"cancel": (self.close, _("Close")),
+			"red": (self.clear, _("Delete all entries")),
+			"green": (self.delete, _("Delete the selected entry")),
+			"yellow": (self.zap, _("Zap to the selected service")),
+			"blue": (self.openSetup, _("Open the settings")),
+			"info": (self.openEvent, _("Show details of the current program")),
+			"menu": (self.openAbout, _("About Zap-History Browser"))
 		}, prio=-1)
 		self.onLayoutFinish.append(self.buildList)
 
-	def reloadSkin(self):  # The skin was changed while the screen is open.
-		self.skin = buildSkin()
-		self.parsedSkin = None
+	def buildSkin(self):
+		width, height, font = scale(560, 440, 20)
+		keys = "\n\t\t".join(
+			f'<widget name="key_{key}" {area(x, 0, 138, 36)} font="Regular;{font}" valign="center" halign="center" backgroundColor="{color}" foregroundColor="#00ffffff" />'
+			for key, x, color in (("red", 1, "#009f1313"), ("green", 141, "#001f771f"), ("yellow", 281, "#00a08500"), ("blue", 421, "#0018188b"))
+		)
+		return f"""
+	<screen name="ZapHistoryBrowser" position="center,center" size="{width},{height}">
+		{keys}
+		<widget name="list" {area(0, 40, 560, 400)} scrollbarMode="showOnDemand" />
+	</screen>"""
+
+	def reloadSkin(self):
 		self["list"].applySizes()
-		Screen.reloadSkin(self)  # Also calls buildList().
+		ScaledScreen.reloadSkin(self)  # Also calls buildList().
 
 	def buildList(self):
 		entries = []
@@ -124,13 +146,11 @@ class ZapHistoryBrowser(Screen, ProtectedScreen):
 			ref = item[-1]  # The service is always the last entry, the path before it can have any depth.
 			info = self.serviceHandler.info(ref)
 			name = ""
-			eventName = ""
+			event = None
 			if info:
 				name = info.getName(ref).replace("\x86", "").replace("\x87", "")  # DVB marks for the short name.
 				event = info.getEvent(ref)
-				if event:
-					eventName = event.getEventName() or ""
-			entries.append(self["list"].buildEntry(name or _("N/A"), eventName))
+			entries.append(self["list"].buildEntry(ref, name or _("N/A"), event))
 		entries.reverse()
 		self["list"].setList(entries)
 
@@ -172,7 +192,24 @@ class ZapHistoryBrowser(Screen, ProtectedScreen):
 
 	def openSetup(self):
 		if self.allowChanges:
-			self.session.open(ZapHistorySetup)
+			self.session.openWithCallback(self.setupClosed, ZapHistorySetup)
+
+	def setupClosed(self, *result):
+		self.buildList()
+
+	def openEvent(self):
+		if self.servicelist.history:
+			ref = self.servicelist.history[self.selectedPosition()][-1]
+			info = self.serviceHandler.info(ref)
+			event = info and info.getEvent(ref)
+			if event:
+				self.session.open(EventViewSimple, event, ServiceReference(ref))
+			else:
+				self.session.open(MessageBox, _("There is no information about the current program."), MessageBox.TYPE_INFO, timeout=5)
+
+	def openAbout(self):
+		from .about import ZapHistoryAbout
+		self.session.open(ZapHistoryAbout)
 
 	def isProtected(self):
 		return config.ParentalControl.setuppinactive.value

@@ -27,6 +27,12 @@ config.plugins.ZapHistoryConfigurator.enable_zap_history = ConfigSelection(defau
 ])
 config.plugins.ZapHistoryConfigurator.maxEntries_zap_history = ConfigInteger(default=20, limits=(1, 60))
 config.plugins.ZapHistoryConfigurator.e1_like_history = ConfigYesNo(default=False)
+config.plugins.ZapHistoryConfigurator.picons = ConfigYesNo(default=False)
+config.plugins.ZapHistoryConfigurator.progress = ConfigSelection(default="off", choices=[
+	("off", _("disabled")),
+	("bar", _("Progress bar")),
+	("remaining", _("Remaining time"))
+])
 config.plugins.ZapHistoryConfigurator.history_tv = ConfigHistory(choices=[])
 config.plugins.ZapHistoryConfigurator.history_radio = ConfigHistory(choices=[])
 
@@ -89,10 +95,17 @@ def newInit(self, session):
 ChannelSelection.__init__ = newInit
 
 
-def main(session, servicelist, **kwargs):
+def main(session, servicelist=None, **kwargs):
 	from .ui import ZapHistoryBrowser  # Only loaded when the plugin is opened, not at the start of enigma2.
-	session.open(ZapHistoryBrowser, servicelist)
+	if servicelist is None:  # The plugin menu does not pass the channel list.
+		from Screens.InfoBar import InfoBar
+		servicelist = getattr(InfoBar.instance, "servicelist", None)
+	if servicelist:
+		session.open(ZapHistoryBrowser, servicelist)
 
 
 def Plugins(**kwargs):
-	return PluginDescriptor(name=_("Zap-History Browser"), where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=main)
+	return [
+		PluginDescriptor(name=_("Zap-History Browser"), where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=main),
+		PluginDescriptor(name=_("Zap-History Browser"), description=_("Shows the services you zapped to"), where=PluginDescriptor.WHERE_PLUGINMENU, icon="plugin.png", fnc=main)
+	]

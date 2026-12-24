@@ -3,5 +3,7 @@
 		<item level="0" text="Enable zap history" description="Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control.">config.plugins.ZapHistoryConfigurator.enable_zap_history</item>
 		<item level="0" text="Maximum zap history entries" description="The oldest entry is removed when the history has more entries.">config.plugins.ZapHistoryConfigurator.maxEntries_zap_history</item>
 		<item level="0" text="Enigma1-like history" description="A service is only listed once per bouquet, and the history is kept after a restart.">config.plugins.ZapHistoryConfigurator.e1_like_history</item>
+		<item level="0" text="Show picons" description="Show the picon of the service in the list.">config.plugins.ZapHistoryConfigurator.picons</item>
+		<item level="0" text="Progress of the program" description="Show how far the current program is, as a bar or as the remaining time.">config.plugins.ZapHistoryConfigurator.progress</item>
 	</setup>
 </setupxml>
