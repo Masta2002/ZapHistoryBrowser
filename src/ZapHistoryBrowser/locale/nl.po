@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2 - ZapHistoryBrowser\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 10:12+0200\n"
+"POT-Creation-Date: 2026-12-24 14:18+0100\n"
 "PO-Revision-Date: 2011-10-12 11:02+0100\n"
 "Last-Translator: R.L. van der Does\n"
 "Language-Team: Rob van der Does\n"
@@ -16,53 +16,69 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.11.4\n"
-"X-Poedit-Language: Dutch\n"
 "X-Poedit-Country: NETHERLANDS\n"
+"X-Poedit-Language: Dutch\n"
 
-#: ../plugin.py:236
+#: ../setup.xml
+msgid "A service is only listed once per bouquet, and the history is kept after a restart."
+msgstr ""
+
+#: ../ui.py:101
 msgid "Clear"
 msgstr "Wissen"
 
-#: ../plugin.py:239
+#: ../setup.xml
+msgid "Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control."
+msgstr ""
+
+#: ../ui.py:104
 msgid "Config"
 msgstr "Configuratie"
 
-#: ../plugin.py:237
+#: ../ui.py:102
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: ../plugin.py:143
-msgid "Enable zap history:"
-msgstr "Activeer zap historiek:"
+#: ../setup.xml
+msgid "Enable zap history"
+msgstr "Activeer zap historiek"
 
-#: ../plugin.py:145
-msgid "Enigma1-like history:"
-msgstr "Geschiedenis zoals bij Enigma1:"
+#: ../setup.xml
+msgid "Enigma1-like history"
+msgstr "Geschiedenis zoals bij Enigma1"
 
-#: ../plugin.py:144
-msgid "Maximum zap history entries:"
-msgstr "Maximale zap historiek vermeldingen:"
+#: ../setup.xml
+msgid "Maximum zap history entries"
+msgstr "Maximale zap historiek vermeldingen"
 
-#: ../plugin.py:238
+#: ../ui.py:126
+msgid "N/A"
+msgstr ""
+
+#: ../setup.xml
+msgid "The oldest entry is removed when the history has more entries."
+msgstr ""
+
+#: ../ui.py:103
 msgid "Zap"
 msgstr ""
 
-#: ../plugin.py:224 ../plugin.py:331
+#: ../plugin.py:89 ../ui.py:96
 msgid "Zap-History Browser"
 msgstr "Zap-Historiek Browser"
 
-#: ../plugin.py:136
+#: ../setup.xml
 msgid "Zap-History Configurator"
 msgstr "Zap-Historiek Configuratie"
 
-#: ../plugin.py:60
+#: ../plugin.py:24
 msgid "disabled"
 msgstr "deactiveer"
 
-#: ../plugin.py:62
+#: ../plugin.py:26
 msgid "disabled at parental lock"
 msgstr "deactiveer kinderslot"
 
-#: ../plugin.py:61
+#: ../plugin.py:25
 msgid "enabled"
 msgstr "activeer"

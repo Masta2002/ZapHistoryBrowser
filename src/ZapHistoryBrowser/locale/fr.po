@@ -1,0 +1,81 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ZapHistoryBrowser\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 14:18+0100\n"
+"PO-Revision-Date: 2021-08-13 19:58+0200\n"
+"Last-Translator: Pr2 <dummy@dummy.com>\n"
+"Language-Team: Nabil Hanna <nabil1978@web.de>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SearchPath-0: /home/aliabdul/dream/enigma2/enigma2-plugins/zaphistorybrowser/src\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: ../setup.xml
+msgid "A service is only listed once per bouquet, and the history is kept after a restart."
+msgstr ""
+
+#: ../ui.py:101
+msgid "Clear"
+msgstr "Effacer tout"
+
+#: ../setup.xml
+msgid "Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control."
+msgstr ""
+
+#: ../ui.py:104
+msgid "Config"
+msgstr "Configuration"
+
+#: ../ui.py:102
+msgid "Delete"
+msgstr "Effacer"
+
+#: ../setup.xml
+msgid "Enable zap history"
+msgstr "Activer l'historique de zap"
+
+#: ../setup.xml
+msgid "Enigma1-like history"
+msgstr ""
+
+#: ../setup.xml
+msgid "Maximum zap history entries"
+msgstr "Nombre maximum d'entrées"
+
+#: ../ui.py:126
+msgid "N/A"
+msgstr ""
+
+#: ../setup.xml
+msgid "The oldest entry is removed when the history has more entries."
+msgstr ""
+
+#: ../ui.py:103
+msgid "Zap"
+msgstr ""
+
+#: ../plugin.py:89 ../ui.py:96
+msgid "Zap-History Browser"
+msgstr "Parcourir l'historique de zap"
+
+#: ../setup.xml
+msgid "Zap-History Configurator"
+msgstr "Configuration de l'historique de zap"
+
+#: ../plugin.py:24
+msgid "disabled"
+msgstr "Désactivé"
+
+#: ../plugin.py:26
+msgid "disabled at parental lock"
+msgstr "Désactivé au verrouillage parental"
+
+#: ../plugin.py:25
+msgid "enabled"
+msgstr "Activé"

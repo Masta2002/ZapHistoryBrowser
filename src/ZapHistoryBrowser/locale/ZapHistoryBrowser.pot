@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ZapHistoryBrowser\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 10:12+0200\n"
+"POT-Creation-Date: 2026-12-24 14:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,50 +17,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../plugin.py:236
+#: ../setup.xml
+msgid "A service is only listed once per bouquet, and the history is kept after a restart."
+msgstr ""
+
+#: ../ui.py:101
 msgid "Clear"
 msgstr ""
 
-#: ../plugin.py:239
+#: ../setup.xml
+msgid "Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control."
+msgstr ""
+
+#: ../ui.py:104
 msgid "Config"
 msgstr ""
 
-#: ../plugin.py:237
+#: ../ui.py:102
 msgid "Delete"
 msgstr ""
 
-#: ../plugin.py:143
-msgid "Enable zap history:"
+#: ../setup.xml
+msgid "Enable zap history"
 msgstr ""
 
-#: ../plugin.py:145
-msgid "Enigma1-like history:"
+#: ../setup.xml
+msgid "Enigma1-like history"
 msgstr ""
 
-#: ../plugin.py:144
-msgid "Maximum zap history entries:"
+#: ../setup.xml
+msgid "Maximum zap history entries"
 msgstr ""
 
-#: ../plugin.py:238
+#: ../ui.py:126
+msgid "N/A"
+msgstr ""
+
+#: ../setup.xml
+msgid "The oldest entry is removed when the history has more entries."
+msgstr ""
+
+#: ../ui.py:103
 msgid "Zap"
 msgstr ""
 
-#: ../plugin.py:224 ../plugin.py:331
+#: ../plugin.py:89 ../ui.py:96
 msgid "Zap-History Browser"
 msgstr ""
 
-#: ../plugin.py:136
+#: ../setup.xml
 msgid "Zap-History Configurator"
 msgstr ""
 
-#: ../plugin.py:60
+#: ../plugin.py:24
 msgid "disabled"
 msgstr ""
 
-#: ../plugin.py:62
+#: ../plugin.py:26
 msgid "disabled at parental lock"
 msgstr ""
 
-#: ../plugin.py:61
+#: ../plugin.py:25
 msgid "enabled"
 msgstr ""

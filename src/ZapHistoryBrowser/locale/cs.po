@@ -1,0 +1,82 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ZapHistoryBrowser\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 14:18+0100\n"
+"PO-Revision-Date: 2020-06-27 10:38+0200\n"
+"Last-Translator: Pr2 <dummy@dummy.com>\n"
+"Language-Team: ims21 <ims@openpli.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Poedit 2.0.6\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SearchPath-0: /home/aliabdul/dream/enigma2/enigma2-plugins/zaphistorybrowser/src\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+
+#: ../setup.xml
+msgid "A service is only listed once per bouquet, and the history is kept after a restart."
+msgstr ""
+
+#: ../ui.py:101
+msgid "Clear"
+msgstr "Vyčistit"
+
+#: ../setup.xml
+msgid "Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control."
+msgstr ""
+
+#: ../ui.py:104
+msgid "Config"
+msgstr "Nastavení"
+
+#: ../ui.py:102
+msgid "Delete"
+msgstr "Smazat"
+
+#: ../setup.xml
+msgid "Enable zap history"
+msgstr "Povolit historii přepínání"
+
+#: ../setup.xml
+msgid "Enigma1-like history"
+msgstr ""
+
+#: ../setup.xml
+msgid "Maximum zap history entries"
+msgstr "Maximální délka historie přepnutí"
+
+#: ../ui.py:126
+msgid "N/A"
+msgstr ""
+
+#: ../setup.xml
+msgid "The oldest entry is removed when the history has more entries."
+msgstr ""
+
+#: ../ui.py:103
+msgid "Zap"
+msgstr ""
+
+#: ../plugin.py:89 ../ui.py:96
+msgid "Zap-History Browser"
+msgstr "Zap-History Browser"
+
+#: ../setup.xml
+msgid "Zap-History Configurator"
+msgstr "Nastavení Zap-History"
+
+#: ../plugin.py:24
+msgid "disabled"
+msgstr "Zakázáno"
+
+#: ../plugin.py:26
+msgid "disabled at parental lock"
+msgstr "Zakázáno s rodičovskou kontrolou"
+
+#: ../plugin.py:25
+msgid "enabled"
+msgstr "Povoleno"

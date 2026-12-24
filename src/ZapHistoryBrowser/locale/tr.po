@@ -1,8 +1,9 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: enigma2 ZapHistoryBrowser Turkish Locale\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 10:12+0200\n"
+"POT-Creation-Date: 2026-12-24 14:18+0100\n"
 "PO-Revision-Date: 2009-09-22 13:20+0200\n"
 "Last-Translator: Zülfikar VEYİSOĞLU <z.veyisoglu@hobiagaci.com>\n"
 "Language-Team: http://hobiagaci.com <z.veyisoglu@hobiagaci.com>\n"
@@ -10,54 +11,70 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-Language: Turkish\n"
 "X-Poedit-Country: TURKEY\n"
+"X-Poedit-Language: Turkish\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
-#: ../plugin.py:236
+#: ../setup.xml
+msgid "A service is only listed once per bouquet, and the history is kept after a restart."
+msgstr ""
+
+#: ../ui.py:101
 msgid "Clear"
 msgstr "Temizle"
 
-#: ../plugin.py:239
+#: ../setup.xml
+msgid "Collect the services you zap to. 'disabled at parental lock' leaves out services that are protected by the parental control."
+msgstr ""
+
+#: ../ui.py:104
 msgid "Config"
 msgstr "Ayarlar"
 
-#: ../plugin.py:237
+#: ../ui.py:102
 msgid "Delete"
 msgstr "Sil"
 
-#: ../plugin.py:143
-msgid "Enable zap history:"
-msgstr "Zap geçmişi:"
+#: ../setup.xml
+msgid "Enable zap history"
+msgstr "Zap geçmişi"
 
-#: ../plugin.py:145
-msgid "Enigma1-like history:"
+#: ../setup.xml
+msgid "Enigma1-like history"
 msgstr ""
 
-#: ../plugin.py:144
-msgid "Maximum zap history entries:"
-msgstr "Tutulacak maksimum geçmiş kaydı:"
+#: ../setup.xml
+msgid "Maximum zap history entries"
+msgstr "Tutulacak maksimum geçmiş kaydı"
 
-#: ../plugin.py:238
+#: ../ui.py:126
+msgid "N/A"
+msgstr ""
+
+#: ../setup.xml
+msgid "The oldest entry is removed when the history has more entries."
+msgstr ""
+
+#: ../ui.py:103
 msgid "Zap"
 msgstr ""
 
-#: ../plugin.py:224 ../plugin.py:331
+#: ../plugin.py:89 ../ui.py:96
 msgid "Zap-History Browser"
 msgstr "Zap geçmişi gösterici"
 
-#: ../plugin.py:136
+#: ../setup.xml
 msgid "Zap-History Configurator"
 msgstr "Zap geçmişi yapılandırıcı"
 
-#: ../plugin.py:60
+#: ../plugin.py:24
 msgid "disabled"
 msgstr "devre dışı"
 
-#: ../plugin.py:62
+#: ../plugin.py:26
 msgid "disabled at parental lock"
 msgstr "ebeveyn kontrolü etkinse, devre dışı"
 
-#: ../plugin.py:61
+#: ../plugin.py:25
 msgid "enabled"
 msgstr "etkin"
